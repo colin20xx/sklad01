@@ -2,10 +2,12 @@ package net.nco.sklad.controller;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import net.nco.sklad.dto.AATUnitDTO;
 import net.nco.sklad.entity.Nomenclature;
 import net.nco.sklad.entity.Unit;
 import net.nco.sklad.entity.documents.Card;
 import net.nco.sklad.handler.DocumentUnitService;
+import net.nco.sklad.repository.AktAcceptanceTransferUnitsRepository;
 import net.nco.sklad.repository.DenominationRepository;
 import net.nco.sklad.repository.UnitRepository;
 import org.springframework.http.ResponseEntity;
@@ -23,14 +25,18 @@ public class UnitController {
 //    private final ObjectMapper objectMapper;
     private final UnitRepository unitRepository;
     private final DenominationRepository denominationRepository;
+    private final AktAcceptanceTransferUnitController aktAcceptanceTransferUnitController;
+    private final AktAcceptanceTransferUnitsRepository aktAcceptanceTransferUnitsRepository;
     private Unit newUnit;
     private DocumentUnitService docUnitService;
 
-    public UnitController(UnitRepository unitRepo, DenominationRepository denominationRepository, DocumentUnitService documentUnitService) {
+    public UnitController(UnitRepository unitRepo, DenominationRepository denominationRepository, DocumentUnitService documentUnitService, AktAcceptanceTransferUnitController aktAcceptanceTransferUnitController, AktAcceptanceTransferUnitsRepository aktAcceptanceTransferUnitsRepository) {
         this.unitRepository = unitRepo;
         this.denominationRepository = denominationRepository;
         this.docUnitService = documentUnitService;
 //        this.objectMapper = objectMapper;
+        this.aktAcceptanceTransferUnitController = aktAcceptanceTransferUnitController;
+        this.aktAcceptanceTransferUnitsRepository = aktAcceptanceTransferUnitsRepository;
     }
 
     @PostMapping("/new-unit-form-popup")
@@ -87,8 +93,10 @@ public class UnitController {
     }
 
     @PostMapping("/form-add-numeric-unit")
-    public String formAddNumericUnit(Model model) {
+    public String formAddNumericUnit(Model model, @RequestParam Long docId) {
         model.addAttribute("units-list", unitRepository.findAll());
+        List<AATUnitDTO> unitsList = aktAcceptanceTransferUnitsRepository.findANumericUnitsByAktAcceptanceTransferId(docId);
+        model.addAttribute("unitsList", unitsList);
         return "fragments/fr-modal-add-numeric-unit-form :: modalDivAddNumericUnits";
     }
 

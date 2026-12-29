@@ -5,6 +5,11 @@
     <div th:fragment="modalDivAddNumericUnits" style="height: 99%">
 
         <div class="container-fluid" style="height: 95%">
+            <div class="row p-2 justify-content-between bg-secondary-subtle rounded-top-2">
+                Додавання номерного майна
+                <button type="button" class="btn-close btn-sm" data-bs-dismiss="modal" aria-label="сlose">  </button>
+            </div>
+
             <div class="row m-1 p-1">
                 <div class="col-5">
                     <!-------------------------------------------------------------------------[ left side search panel ]-->
@@ -53,6 +58,20 @@
                             </thead>
 
                             <tbody id="tempTableSearch" class="small">
+                            <tr th:if="${not #lists.isEmpty(unitsList)}" th:each="unit, stat: ${unitsList}">
+                                <td th:text="${stat.index + 1}"></td>
+                                <td th:text="${unit.denominationName}"></td>
+                                <td th:text="${unit.serialNumber}"></td>
+                                <td th:text="1990"></td>
+                                <td th:text="${unit.category}"></td>
+                                <td class="m-0 text-center">
+                                    <button type="button" th:value="${unit.idAppUnit}"
+                                            class="btn btn-outline-danger py-0 remove-unit-from-temp-table">
+                                        <b>X</b> </button>
+                                </td>
+                            </tr>
+
+                            <tr th:unless="${#lists.isEmpty(unitsList)}"></tr>
 
                             </tbody>
                         </table>

@@ -2,11 +2,14 @@ package net.nco.sklad.services;
 
 import jakarta.persistence.criteria.Predicate;
 import net.nco.sklad.dto.CardDTO;
+import net.nco.sklad.dto.CardFullDTO;
 import net.nco.sklad.entity.documents.Card;
 import net.nco.sklad.repository.CardRepository;
 import org.springframework.stereotype.Service;
 
 import org.springframework.data.domain.Pageable;
+
+import java.math.BigDecimal;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
@@ -56,5 +59,13 @@ public class CardsService {
                             card.getCategory()
                         )
                 ).collect(Collectors.toList());
+    }
+
+    public CardFullDTO getCardFullDTOByID(Long idCard){
+        CardFullDTO cardFullDTO = cardRepository.getCardFullDTOById(idCard);
+        cardFullDTO.setCreatedAtFormatted(cardFullDTO.getCreatedAt());
+        cardFullDTO.setTotalQuantity (cardFullDTO.getQtyBTS() + cardFullDTO.getQtyPS() + cardFullDTO.getQtyDepartment());
+        cardFullDTO.setTotalSum(cardFullDTO.getPrice().multiply(BigDecimal.valueOf(cardFullDTO.getTotalQuantity())));
+        return cardFullDTO;
     }
 }//end class

@@ -2,6 +2,7 @@ import {InitFormGetNewCardNumber, InitializerPopup} from "./initializer-popup.js
 
 document.addEventListener("DOMContentLoaded", function () {
 let currentRequest;
+let dataURLParams;
 
     document.querySelectorAll(".open-popup").forEach(function(button) {
 
@@ -110,10 +111,15 @@ let currentRequest;
     if (button){
         button.addEventListener("click", async function (){
             try{
-
                 const sourceDocumentId = button.dataset.documentId;
                 const sourceDocumentShortTitle = button.dataset.docTitle;
-                const res = await fetch(button.dataset.url, {method:'POST'})
+
+                dataURLParams = new URLSearchParams();
+                dataURLParams.append('docId', sourceDocumentId);
+                const res = await fetch(button.dataset.url, {
+                    method:'POST',
+                    body:dataURLParams
+                })
 
                 if(!res.ok){ throw new Error(`HTTP error: ${res.status}`); }
 
@@ -187,7 +193,7 @@ let currentRequest;
                                 <td class="py-1"> 
                                     <button type="button" value="${ $(this).data('unit-id')}" 
                                             class="btn btn-outline-danger py-0 remove-unit-from-temp-table"> 
-                                    &#8678; </button> 
+                                    <b>X</b> </button> 
                                 </td>
                             </tr>
                         `);

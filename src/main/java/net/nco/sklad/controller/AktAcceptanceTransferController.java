@@ -33,12 +33,14 @@ public class AktAcceptanceTransferController {
     private final DocumentTypeRepository documentTypeRepository;
     private final FileStorageService fileStorageService;
     private final NomenclatureRepository nomenclatureRepository;
+    private final DocumentCommitHistoryRepository commitHistoryRepository;
+
     private AktAcceptanceTransferUnits aatu;
     private AktAcceptanceTransfer tempAPP;
     private DepsWithSubDepsDTO depsWithSubDepsDTO;
     private Card card;
 
-    public AktAcceptanceTransferController(AktAcceptanceTransferRepository aktAcceptanceTransferRepo, DepartmentRepository departmentRepo, AktAcceptanceTransferUnitsRepository aktAcceptanceTransferUnitsRepo, DenominationRepository denominationRepository, CardRepository cardRepository, DocumentTypeRepository documentTypeRepository, FileStorageService fileStorageSrv, NomenclatureRepository nomenclatureRepository) {
+    public AktAcceptanceTransferController(AktAcceptanceTransferRepository aktAcceptanceTransferRepo, DepartmentRepository departmentRepo, AktAcceptanceTransferUnitsRepository aktAcceptanceTransferUnitsRepo, DenominationRepository denominationRepository, CardRepository cardRepository, DocumentTypeRepository documentTypeRepository, FileStorageService fileStorageSrv, NomenclatureRepository nomenclatureRepository, DocumentCommitHistoryRepository commitHistoryRepo) {
         this.aktAcceptanceTransferRepository = aktAcceptanceTransferRepo;
         this.departmentRepository = departmentRepo;
         this.aktAcceptanceTransferUnitsRepository = aktAcceptanceTransferUnitsRepo;
@@ -47,6 +49,7 @@ public class AktAcceptanceTransferController {
         this.documentTypeRepository = documentTypeRepository;
         this.fileStorageService = fileStorageSrv;
         this.nomenclatureRepository = nomenclatureRepository;
+        this.commitHistoryRepository = commitHistoryRepo;
     }
 
     @GetMapping("/list")
@@ -109,6 +112,7 @@ public class AktAcceptanceTransferController {
         Optional<AppPDF> firstPDF = fileStorageService.getFirstPDF(tempAPP.getId(), tempAPP.getDocumentsType(), true);
         firstPDF.ifPresent(pdf -> model.addAttribute("firstPDF", pdf));
 
+        model.addAttribute("history_list", commitHistoryRepository.findByDocumentIdAndDocumentTypeOrderByRecordDateTimeDesc(tempAPP.getId(), tempAPP.getDocumentsType()));
         return "docs/act_pp";
     }
 

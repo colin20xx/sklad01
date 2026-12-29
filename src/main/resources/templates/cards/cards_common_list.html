@@ -109,10 +109,12 @@
                     <td th:text="${card.denomination.parentObjMil.objectName}" style="text-align: center"></td>
                     <td style="">
                         <div class="input-group input-group-sm">
+
                             <button class="btn btn-outline-info btn-sm w-50 m-0 p-0"
                                     th:attr="data-id=${card.id}"
                                     th:data-url="@{/cards/{id}(id=${card.id})}"
                                     onclick="openEditFromForCard(this)">&#9998;</button>
+
                             <button class="btn btn-outline-danger btn-sm w-50 m-0 p-0" th:data-url="@{/cards/{id}(id=${card.id})}" onclick="deleteItem(this)">X</button>
                         </div>
                     </td>
@@ -129,69 +131,70 @@
 
             <div class="modal-header bg-secondary p-2">
                 <i class="bi bi-card-text fs-2 m-0 p-0 lh-1 text-white"></i> &nbsp;
-                <h5 class="modal-title text-white" id="editAtcModalLabel"> Картка № <span id="docID"></span> </h5>
+
+                <h5 class="modal-title text-white">Картка №: <span id="span_card_number"></span> </h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"> </button>
             </div>
 
             <div class="modal-body">
 
-                <form id="editAtcForm">
+                <form id="editCardForm">
                     <div class="input-group mb-1">
                         <span class="input-group-text span-width-150" id="basic-addon3">Найменування:</span>
-                        <input type="text" class="form-control" id="basic-url" aria-describedby="basic-addon3 basic-addon4" value="Брухт свинцевих акумуляторів і акумуляторних батарей у поліпропіленових моноблоках свинець 12 ДСТУ 3211-2009">
+                        <input type="text" th:id="field_denominationName" class="form-control" id="basic-url" aria-describedby="basic-addon3 basic-addon4" value="">
                     </div>
 
                     <div class="input-group mb-3">
                         <span class="input-group-text span-width-150" id="basic-addon2">Номенклатура:</span>
-                        <input type="text" class="form-control" id="basic-url-01" aria-describedby="basic-addon2 basic-addon4">
+                        <input type="text" class="form-control" id="field_nomenclatureName" aria-describedby="basic-addon2 basic-addon4">
                     </div>
 
                     <div class="d-flex gap-2 mb-1">
                         <div class="input-group">
                             <span class="input-group-text span-width-150" id="basic-addon1">Розпочато:</span>
-                            <input type="text" class="form-control" id="basic-url-02" aria-describedby="basic-addon2 basic-addon4">
+                            <input type="text" th:id="field_createdAt" class="form-control" aria-describedby="basic-addon2 basic-addon4">
                         </div>
                         <div class="input-group">
                             <span class="input-group-text span-width-150" id="basic-addon4">Категорія:</span>
-                            <input type="text" class="form-control" id="basic-url-03" aria-describedby="basic-addon2 basic-addon4">
+                            <input type="text" th:id="field_category" class="form-control" aria-describedby="basic-addon2 basic-addon4">
                         </div>
                     </div>
 
                     <div class="d-flex gap-2 mb-3">
                         <div class="input-group">
                             <span class="input-group-text span-width-150" id="basic-addon5">Закінчено:</span>
-                            <input type="text" class="form-control" id="basic-url-04" aria-describedby="basic-addon2 basic-addon4">
+                            <input type="text" th:id="field_closedAt" class="form-control" aria-describedby="basic-addon2 basic-addon4">
                         </div>
                         <div class="input-group">
                             <span class="input-group-text span-width-150" id="basic-addon6">Статус:</span>
-                            <input type="text" class="form-control" id="basic-url-05" aria-describedby="basic-addon2 basic-addon4">
+                            <input type="text" th:id="field_cardStatus" class="form-control" aria-describedby="basic-addon2 basic-addon4">
                         </div>
                     </div>
 
                     <div class="d-flex flex-column gap-2 w-50">
                             <div class="input-group">
                                 <span class="input-group-text span-width-200" id="basic-addon7">Кількість ПС:</span>
-                                <input type="text" class="form-control text-end" id="basic-url-06" aria-describedby="basic-addon2 basic-addon4" value="10">
+                                <input type="text" class="form-control text-end" id="field_qtyPS" aria-describedby="basic-addon2 basic-addon4">
                             </div>
                             <div class="input-group">
                                 <span class="input-group-text span-width-200" id="basic-addon8">Кількість СНСО:</span>
-                                <input type="text" class="form-control text-end" id="basic-url-07" aria-describedby="basic-addon2 basic-addon4" value="10">
+                                <input type="text" class="form-control text-end" id="field_qtyBTS" aria-describedby="basic-addon2 basic-addon4">
                             </div>
                             <div class="input-group">
                                 <span class="input-group-text span-width-200" id="basic-addon9">Кількість підрозділи:</span>
-                                <input type="text" class="form-control text-end" id="basic-url-08" aria-describedby="basic-addon2 basic-addon4" value="10">
+                                <input type="text" class="form-control text-end" id="field_qtyDepartment" aria-describedby="basic-addon2 basic-addon4">
                             </div>
                             <div class="input-group">
-                                <span class="input-group-text span-width-200" id="basic-addon10">Ціна:</span>
-                                <input type="text" class="form-control text-end" id="basic-url-09" aria-describedby="basic-addon2 basic-addon4" value="10,00 &#8372;">
+                                <span class="input-group-text span-width-200" id="basic-addon10">Ціна(&#8372;):</span>
+                                <input type="text" class="form-control text-end" id="field_price" aria-describedby="basic-addon2 basic-addon4">
                             </div>
                             <div class="input-group">
                                 <span class="input-group-text span-width-200" id="basic-addon11">Загальна кількість:</span>
-                                <input type="text" class="form-control text-end" id="basic-url-10" aria-describedby="basic-addon2 basic-addon4"  value="10">
+                                <input type="text" class="form-control text-end" id="field_total_qty" aria-describedby="basic-addon2 basic-addon4">
                             </div>
                             <div class="input-group">
-                                <span class="input-group-text span-width-200" id="basic-addon12">Сума:</span>
-                                <input type="text" class="form-control text-end" id="basic-url-11" aria-describedby="basic-addon2 basic-addon4" value="1 000,00 &#8372;">
+                                <span class="input-group-text span-width-200" id="basic-addon12">Сума(&#8372;):</span>
+                                <input type="text" class="form-control text-end" id="field_total_price" aria-describedby="basic-addon2 basic-addon4">
                             </div>
                     </div>
                 </form>
@@ -199,8 +202,16 @@
             </div>
 
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
-                <button type="submit" form="editAtcForm" class="btn btn-primary"> Save </button>
+<!--                <div class="row border border-danger">-->
+<!--                    <div class="col-10 text-start align-bottom ">-->
+<!--                        <h6 class="modal-title" id="editAtcModalLabel"> Картка ID: <span id="spanDocID"></span> </h6>-->
+<!--                    </div>-->
+
+<!--                    <div class="col-2 text-end align-bottom">-->
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                        <button type="submit" form="editCardForm" class="btn btn-primary"> Save </button>
+<!--                    </div>-->
+<!--                </div>-->
             </div>
 
         </div>

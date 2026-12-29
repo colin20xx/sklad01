@@ -6,6 +6,7 @@ import net.nco.sklad.common.DepartTypes;
 import net.nco.sklad.entity.*;
 import net.nco.sklad.entity.documents.DocumentsType;
 import net.nco.sklad.repository.*;
+import net.nco.sklad.services.MeasureService;
 import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
@@ -35,8 +36,9 @@ public class SettingsController {
     private Commands commands;
     private SubDepartment subDepartmentTemp;
     private DepsTypesRepository depsTypesRepository;
+    private MeasureService measureService;
 
-    public SettingsController(DepartmentRepository departmentRepository, RepoDocument repoDocument, RankRepository rankRepo, SubDepRepository subDepRepo, MilitaryObjectsRepository milObjRepository, DenominationRepository denomRepo, NomenclatureRepository nomenclatureRepo, ObjectsMilitaryRepository objectsMilitaryRepository, DepsTypesRepository depsTypesRepo) {
+    public SettingsController(DepartmentRepository departmentRepository, RepoDocument repoDocument, RankRepository rankRepo, SubDepRepository subDepRepo, MilitaryObjectsRepository milObjRepository, DenominationRepository denomRepo, NomenclatureRepository nomenclatureRepo, ObjectsMilitaryRepository objectsMilitaryRepository, DepsTypesRepository depsTypesRepo, MeasureService measureService) {
         this.departmentRepository = departmentRepository;
         this.repoDocument = repoDocument;
         this.rankRepository = rankRepo;
@@ -46,6 +48,7 @@ public class SettingsController {
         this.nomenclatureRepository = nomenclatureRepo;
         this.objectsMilitaryRepository = objectsMilitaryRepository;
         this.depsTypesRepository = depsTypesRepo;
+        this.measureService = measureService;
     }
 
     @GetMapping("/settings/deps")
@@ -310,5 +313,23 @@ public class SettingsController {
     public String depsShtat(Model model) {
         model.addAttribute("activeMenu", "shtat");
         return "settings_shtat";
+    }
+
+    @GetMapping("/settings/measures")
+    public String measuresSettings(@RequestParam(defaultValue = "fullName") String col, @RequestParam(defaultValue = "asc") String direct, Model model) {
+
+        List<String> allowedFields = List.of("fullName", "shortName");
+
+        if(!allowedFields.contains(col)) col = "fullName";
+
+        Sort.Direction sortDirect = direct.equals("asc") ? Sort.Direction.ASC : Sort.Direction.DESC;
+
+        model.addAttribute("activeMenu", "measures");
+        model.addAttribute("measureObj", new MeasurementUnit());
+        model.addAttribute("measures", measureService.getMeasurementUnits(col, sortDirect));
+
+        model.addAttribute("currentSort", col);
+        model.addAttribute("currentDirection", direct);
+        return "settings_measures";
     }
 }//end class

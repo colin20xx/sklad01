@@ -2,6 +2,7 @@ package net.nco.sklad.controller;
 
 import net.nco.sklad.common.CardStatus;
 import net.nco.sklad.dto.CardDTO;
+import net.nco.sklad.dto.CardFullDTO;
 import net.nco.sklad.dto.CardMovementDTO;
 import net.nco.sklad.entity.documents.Card;
 import net.nco.sklad.repository.*;
@@ -138,6 +139,7 @@ public class CardController {
 
     @GetMapping("/cards/{id}/details")
     public String details(@PathVariable("id") Long id, Model model) {
+        System.out.println("[sklad]--->" + getClass().getName() + ":details()");
         model.addAttribute("card_selected", cardRepository.getReferenceById(id));
         arrListCardMovement = (ArrayList<CardMovementDTO>)cardRepository.getCardMovements(id);
 
@@ -173,4 +175,13 @@ public class CardController {
         cardRepository.save(card);
         return ResponseEntity.ok(card);
     }
-}
+
+    @GetMapping("/cards/{id}")
+    public ResponseEntity<CardFullDTO> getCardById(@PathVariable Long id) {
+        if(cardRepository.existsById(id)) {
+            return ResponseEntity.ok(cardsService.getCardFullDTOByID(id));
+        }else {
+            return ResponseEntity.notFound().build();
+        }
+    }
+}// end class

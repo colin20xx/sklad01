@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>од. виміру</title>
+    <th:block th:replace="~{fragments.html :: baseContent}"></th:block>
+
+</head>
+<body>
+
+<nav th:replace="~{fragments.html :: main_menu}"> </nav>
+<div th:replace="~{fragments/fragment-modal-global :: global-div-form}"></div>
+
+
+<div th:replace="~{fragments.html :: settings_vertical_menu_01}"> </div>
+
+    <div class="content_settings_div">
+
+            <div class="navbar navbar-light bg-light">
+                <div class="container-fluid">
+                    <div class="row p-2">
+                        <div class="col-4">
+                            <div class="container-fluid border border-primary rounded-2 bg-info-subtle p-3">
+                                <form th:action="@{/measure/save}" th:object="${measureObj}" method="post" class="row g-3">
+
+                                    <label for="measure_full_name" class="form-label mb-0 small">повна назва:</label>
+                                    <input type="text" id="measure_full_name" th:field="*{fullName}"
+                                           class="form-control mt-0"
+                                           th:classappend="${#fields.hasErrors('fullName')} ? 'bg-warning-subtle border-danger' : ''" >
+
+                                    <label for="measure_short_name" class="form-label mb-0 small">скорочена назва:</label>
+                                    <input type="text" id="measure_short_name" th:field="*{shortName}"
+                                           class="form-control mt-0"
+                                           th:classappend="${#fields.hasErrors('shortName')} ? 'bg-warning-subtle border-danger' : ''" >
+
+                                    <button type="submit" class="btn btn-outline-primary">save</button>
+<!--                                    <span th:text="${'errors:' + #fields.hasErrors('fullName')}"></span>-->
+                                </form>
+                            </div>
+                        </div>
+                        <div class="col-8">
+                            <table class="table table-bordered table-hover">
+                                <thead class="table-primary">
+                                <tr>
+                                    <th>№</th>
+                                    <th class="d-flex justify-content-between align-items-center">Повна назва
+                                        <a class="btn btn-outline-secondary py-0" th:href="@{/settings/measures(
+                                                        col='fullName',
+                                                        direct=${currentSort == 'fullName' and currentDirection == 'asc' ? 'desc' : 'asc'}
+                                                    )}">
+
+                                            <span  th:if="${currentSort == 'fullName'}" th:text="${currentDirection == 'asc' ? '&#8679;' : '&#8681;'}"> </span>
+                                        </a>
+                                    </th>
+                                    <th>скорочена назва &#8679;</th>
+                                    <th>примітка</th>
+                                    <th>дії</th>
+                                </tr>
+                                </thead>
+                                <tbody>
+                                <tr th:each="measure, stat: ${measures}">
+                                    <td class="text-center" th:text="${stat.index + 1}"></td>
+                                    <td th:text="${measure.fullName}"></td>
+                                    <td th:text="${measure.shortName}"></td>
+                                    <td></td>
+                                    <td class="text-center py-1">
+                                        <button class="btn btn-outline-primary m-0"
+                                                th:data-url="@{/measure/{id}(id=${measure.id})}"
+                                                th:data-redir-url="@{/settings/measures}"
+                                                onclick="deleteItem(this)">
+                                            X
+                                        </button>
+                                    </td>
+                                </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </div>
+
+</body>
+</html>

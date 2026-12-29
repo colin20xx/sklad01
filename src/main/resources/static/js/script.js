@@ -945,16 +945,59 @@ async function showModalDiv(btn) {
 
 
 // ------------------------------------------------------------------------------------[ div modal popup card edit]-----
-function openEditFromForCard(element) {
+async function openEditFromForCard(element) {
     console.log(element.dataset.id);
     tempURL = element.dataset.url;
     docID = element.dataset.id;
 
     $('#docID').text(docID);
+    //sconsole.log(tempURL);
+
+    const res = await fetch(tempURL, {method: 'GET'});
+
+    if (!res.ok){ throw new Error('Wrong document ID!')}
+
+    const docObject = await res.json();
+    const editCardForm = $('#editCardForm');
+        //fillFormWithSameFields('editCardForm', docObject);
+        $('#span_card_number').text(docObject.cardNumber);
+        $('#spanDocID').text(docObject.idCard);
+
+        editCardForm.find('#field_denominationName').val(docObject.denominationName);
+        editCardForm.find('#field_nomenclatureName').val(docObject.nomenclatureName);
+        editCardForm.find('#field_createdAt').val(docObject.createdAtFormatted);
+        editCardForm.find('#field_category').val(docObject.category);
+        editCardForm.find('#field_closedAt').val(docObject.closedAt);
+        editCardForm.find('#field_cardStatus').val(docObject.cardStatus);
+        editCardForm.find('#field_qtyPS').val(docObject.qtyPS);
+        editCardForm.find('#field_qtyBTS').val(docObject.qtyBTS);
+        editCardForm.find('#field_qtyDepartment').val(docObject.qtyDepartment);
+        editCardForm.find('#field_price').val(formatterPrice.format(docObject.price));
+        editCardForm.find('#field_total_qty').val(docObject.totalQuantity);
+        editCardForm.find('#field_total_price').val(formatterPrice.format(docObject.totalSum));
+
+    console.log(docObject);
+
+
 
     const modalElement = document.getElementById('editAtcModal');
     const modal = bootstrap.Modal.getOrCreateInstance(modalElement);
     modal.show();
+}//end function
+
+function fillFormWithSameFields(idForm, obj){
+    const editForm = $('#' + idForm);
+    const keys = Object.keys(obj);
+
+    for (let i = 0; i<keys.length; i++){
+
+        const key = keys[i];
+        const field = editForm.find('#field_'+key);
+
+        if(!field.length) continue;
+
+        field.val(obj[key] ?? '');
+    }
 }//end function
 
 

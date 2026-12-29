@@ -119,7 +119,7 @@ td a {
 
 .content_settings_div {
     margin-left: 200px; /* Adds a margin to your content so it doesn't overlap the sidebar */
-    padding: 10px;
+    /*padding: 10px;*/
     /*border: 1px solid red;*/
 
 }

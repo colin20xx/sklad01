@@ -1,6 +1,7 @@
 package net.nco.sklad.repository;
 
 import net.nco.sklad.dto.CardDTO;
+import net.nco.sklad.dto.CardFullDTO;
 import net.nco.sklad.dto.CardMovementDTO;
 import net.nco.sklad.entity.documents.Card;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -15,11 +16,36 @@ import java.util.List;
 public interface CardRepository extends JpaRepository<Card, Long>, JpaSpecificationExecutor<Card> {
 
     boolean existsByCardNumber(Long cardNumber);
+
     @Query(value = "select c.id_card, c.card_number, c.qty_ps, c.qty_bts, c.price, n.id, n.nomenclature_name, c.category  " +
             "from sklad.cards c " +
             "left join sklad.nomenclatures n on n.id = c.nomenclature_id " +
             "left join sklad.denominations d on c.denomination_id = d.id where c.denomination_id=?1 order by c.category, c.price asc", nativeQuery = true)
     List<CardDTO> findCardsByNomenclatureName(int denomination_id);
+
+    //c.price * (c.qty_ps + c.qty_bts + c.qty_deps) as sum
+    //
+    //(c.qty_ps + c.qty_bts + c.qty_deps) as qty_total
+    @Query(value = """
+        select
+            id_card,
+            card_number,
+            d.denomination_name,
+            n.nomenclature_name,
+            c.created_at,
+            c.closed_at,
+            c.category,
+            c.card_status,
+            c.qty_ps,
+            c.qty_bts,
+            c.qty_deps,
+            c.price
+        from sklad.cards c
+            left join sklad.denominations d on c.denomination_id = d.id
+            left join sklad.nomenclatures n on c.nomenclature_id = n.id
+        where id_card=:cardId;
+""", nativeQuery = true)
+    CardFullDTO getCardFullDTOById(Long cardId);
 
     Card findTopByOrderByCardNumberDesc();
 
@@ -79,11 +105,6 @@ public interface CardRepository extends JpaRepository<Card, Long>, JpaSpecificat
             where c.id_card=?1 order by date_of_record asc;
     """, nativeQuery = true)
     List<CardMovementDTO> getCardMovements(Long card_id);
-
-//    @Query(value = """
-//
-//""", nativeQuery = true)
-//    List<CardDTO> findAllBySearchParams(@Param("number") Long number);
 
 
 }//end interface
