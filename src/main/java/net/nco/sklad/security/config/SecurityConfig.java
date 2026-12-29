@@ -38,18 +38,16 @@ public class SecurityConfig {
 //                .formLogin(
 //                        form -> form.loginPage("/login").defaultSuccessUrl("/", true).permitAll()
 //                )
-//                .oauth2ResourceServer(
-//                        oauth2 -> oauth2.jwt(Customizer.withDefaults())
 //                )
 //                .logout(Customizer.withDefaults());
                 .oauth2ResourceServer(oauth2 -> oauth2
                                 .bearerTokenResolver(tokenResolver)
                                 .jwt(jwt -> jwt.jwtAuthenticationConverter(jwtConverter))
-                );
+                )
 
-//                .exceptionHandling(exceptions ->
-//                        exceptions.authenticationEntryPoint((request, response, exception) -> { response.sendRedirect("/login"); })
-//                );
+                .exceptionHandling(exceptions ->
+                        exceptions.authenticationEntryPoint((request, response, exception) -> { response.sendRedirect("/login"); })
+                );
         return http.build();
     }
 
